@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eli Şirinov — Proqramçı Portfoliosu</title>
+  <!-- Google Fonts: Inter və JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --border-hover: #cbd5e1;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --danger: #dc2626;
+      --radius: 12px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 18px rgba(37, 99, 235, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Başlıq və Naviqasiya */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+    .brand-badge {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 0 3px var(--blue-soft);
+      display: inline-block;
+    }
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { color: var(--blue); }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--blue);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Əsas Konteyner */
+    .container {
+      flex: 1;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+    .view { display: none; animation: fadeIn 0.22s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero / Tanışlıq Bölməsi */
+    .hero {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 32px;
+      align-items: center;
+      padding: 34px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--blue);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 36px;
+    }
+    .avatar-wrap {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--blue-border);
+      background: var(--blue-soft);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .avatar-wrap:hover { border-color: var(--blue); transform: scale(1.02); }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-placeholder {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--blue);
+      padding: 8px;
+      line-height: 1.3;
+    }
+    .avatar-placeholder strong {
+      display: block;
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .avatar-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .avatar-wrap:hover .avatar-overlay { opacity: 1; }
+    .avatar-actions { margin-top: 8px; text-align: center; }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--text-light);
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-decoration: underline;
+      font-family: inherit;
+    }
+    .link-btn:hover { color: var(--danger); }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .hero-role {
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .hero-bio {
+      max-width: 630px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Bölmə Başlıqları */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+    .section-head h2 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    .section-head span {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    /* Bacarıqlar */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 38px;
+    }
+    .skill-chip {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 6px 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      transition: border-color 0.18s, color 0.18s, background 0.18s;
+    }
+    .skill-chip:hover {
+      border-color: var(--blue-border);
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    /* Layihələr */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .project-card:hover {
+      border-color: var(--blue-border);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .project-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .project-card h3 {
+      font-size: 1.07rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .project-card p {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.81rem;
+      color: var(--text-light);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .project-footer a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .project-footer a:hover { text-decoration: underline; }
+
+    /* Düymələr */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s;
+    }
+    .btn-primary { background: var(--blue); color: #ffffff; }
+    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--blue-border); color: var(--blue); }
+    .btn-danger {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fecaca;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+    .btn-danger:hover { background: #fee2e2; }
+
+    /* Promptlar Bölməsi */
+    .prompt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .prompt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .prompt-head h3 { font-size: 1rem; font-weight: 600; }
+    .prompt-box {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.65;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      color: #1e293b;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Redaktə Bölməsi */
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel h3 { font-size: 1.05rem; margin-bottom: 16px; font-weight: 600; }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 9px 12px;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .field input:focus, .field textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--blue-soft);
+      background: var(--surface);
+    }
+    .field textarea { resize: vertical; min-height: 80px; }
+
+    .proj-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .proj-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Bildiriş (Toast) */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--text);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      color: var(--text-light);
+      font-size: 0.83rem;
+      padding: 26px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 26px 20px; }
+      .hero-meta { justify-content: center; }
+      .editor-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge"></span>
+        <span id="navBrandName">Eli Şirinov</span>
+      </div>
+      <nav class="tabs" aria-label="Bölmələr">
+        <button class="tab-btn active" data-tab="portfolio">Portfolio</button>
+        <button class="tab-btn" data-tab="prompts">Hazır Promptlar</button>
+        <button class="tab-btn" data-tab="editor">Redaktə et</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- BÖLMƏ 1: PORTFOLIO -->
+    <section id="view-portfolio" class="view active">
+      <div class="hero">
+        <div>
+          <label class="avatar-wrap" for="photoInput" title="Profil şəkli yüklə">
+            <img id="avatarImg" src="" alt="Profil şəkli" style="display:none;" />
+            <div id="avatarPlaceholder" class="avatar-placeholder">
+              <strong>EŞ</strong>
+              Şəkil əlavə et
+            </div>
+            <div class="avatar-overlay">Şəkli dəyiş</div>
+          </label>
+          <input type="file" id="photoInput" accept="image/*" style="display:none;" />
+          <div class="avatar-actions">
+            <button type="button" class="link-btn" id="removePhotoBtn" style="display:none;">Şəkli sil</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="hero-tag">Bakı · Proqramçı</span>
+          <h1 id="heroName">Eli Şirinov</h1>
+          <div class="hero-role" id="heroRole">Oyun və Veb Proqramçısı · C# / Unity · Python · HTML/CSS/JS</div>
+          <p class="hero-bio" id="heroBio">
+            Salam, mən Eli. Boş vaxtlarımda və layihələrimdə real işləyən proqramlar qurmağı sevirəm — Unity-də C# ilə 3D FPS oyunlarından tutmuş, Python ilə obyekt-yönümlü sistemlərə və sadə, sürətli veb-saytlara qədər.
+          </p>
+          <div class="hero-meta">
+            <span id="heroLocation">Bakı, Azərbaycan</span>
+            <span id="heroContact">eli.sirinov@example.com</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>İşlədiyim texnologiyalar</h2>
+        <span>alətlər &amp; dillər</span>
+      </div>
+      <div class="skills-list" id="skillsContainer"></div>
+
+      <div class="section-head">
+        <h2>Hazırladığım layihələr</h2>
+        <span id="projectCount">0 layihə</span>
+      </div>
+      <div class="projects-grid" id="projectsContainer"></div>
+    </section>
+
+    <!-- BÖLMƏ 2: HAZIR PROMPTLAR -->
+    <section id="view-prompts" class="view">
+      <div class="section-head">
+        <h2>Məlumatlarınla hazırlanmış AI Promptları</h2>
+        <span>bir kliklə kopyala</span>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <h3>1. Şəxsi Portfolio Promptu (Ağ &amp; Mavi Üslub)</h3>
+          <button class="btn btn-primary copy-btn" data-target="dynamicPrompt">Kopyala</button>
+        </div>
+        <div class="prompt-box" id="dynamicPrompt"></div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <h3>2. Təbii, İnsan Əli ilə Yazılmış Dizayn Qaydası</h3>
+          <button class="btn btn-secondary copy-btn" data-target="humanStylePrompt">Kopyala</button>
+        </div>
+        <div class="prompt-box" id="humanStylePrompt">Dizayn edərkən tipik AI şablonlarından uzaq dur:
+- Təmiz ağ/açıq-boz (#f8fafc) fon, ağ kartlar (#ffffff) və sakit mavi (#2563eb) aksent rəngindən istifadə et.
+- Mətnlər səmimi, qısa və real bir proqramçının öz dilindən yazılsın — şişirdilmiş reklam ifadələri olmasın.
+- Mobil və kompüter ekranlarında tam səliqəli görünsün.</div>
+      </div>
+    </section>
+
+    <!-- BÖLMƏ 3: REDAKTƏ ET -->
+    <section id="view-editor" class="view">
+      <div class="section-head">
+        <h2>Məlumatları redaktə et</h2>
+        <span>brauzerdə avtomatik saxlanılır</span>
+      </div>
+
+      <div class="editor-grid">
+        <div class="panel">
+          <h3>Şəxsi məlumatlar</h3>
+          <div class="field">
+            <label for="inName">Ad və Soyad</label>
+            <input type="text" id="inName" />
+          </div>
+          <div class="field">
+            <label for="inRole">İstiqamət</label>
+            <input type="text" id="inRole" />
+          </div>
+          <div class="field">
+            <label for="inBio">Haqqında (səmimi, qısa)</label>
+            <textarea id="inBio"></textarea>
+          </div>
+          <div class="field">
+            <label for="inLocation">Şəhər</label>
+            <input type="text" id="inLocation" />
+          </div>
+          <div class="field">
+            <label for="inContact">Əlaqə (e-poçt və ya GitHub)</label>
+            <input type="text" id="inContact" />
+          </div>
+          <div class="field">
+            <label for="inSkills">Texnologiyalar (vergüllə ayır)</label>
+            <input type="text" id="inSkills" />
+          </div>
+          <button type="button" class="btn btn-secondary" id="resetBtn">İlkin vəziyyətə qaytar</button>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h3 style="margin:0;">Layihələr</h3>
+            <button type="button" class="btn btn-primary" id="addProjectBtn">+ Yeni layihə</button>
+          </div>
+          <div id="projectsEditor"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="footerName">Eli Şirinov</span> · 2026 — Şəxsi portfolio
+  </footer>
+
+  <div class="toast" id="toast">Kopyalandı!</div>
+
+  <script>
+    const STORAGE_KEY = 'eli_sirinov_portfolio_light_v1';
+
+    const DEFAULT_DATA = {
+      name: 'Eli Şirinov',
+      role: 'Oyun və Veb Proqramçısı · C# / Unity · Python · HTML/CSS/JS',
+      bio: 'Salam, mən Eli. Boş vaxtlarımda və layihələrimdə real işləyən proqramlar qurmağı sevirəm — Unity-də C# ilə 3D FPS oyunlarından tutmuş, Python ilə obyekt-yönümlü sistemlərə və sadə, sürətli veb-saytlara qədər.',
+      location: 'Bakı, Azərbaycan',
+      contact: 'eli.sirinov@example.com',
+      skills: 'C#, Unity 3D, Python, OOP, HTML5, CSS3, JavaScript, Git, Firebase, Netlify',
+      photo: '',
+      projects: [
+        {
+          tag: 'Unity · C#',
+          title: '3D FPS Oyunu (PC & Mobil)',
+          desc: 'Həm mobil toxunma (joystick və UI düymələri), həm də kompüter klaviatura/siçan idarəetməsini dəstəkləyən 3D first-person shooter layihəsi.',
+          year: '2026',
+          link: '#'
+        },
+        {
+          tag: 'Python · OOP',
+          title: 'Avtomobil İcarəsi Sistemi',
+          desc: 'Obyekt-yönümlü proqramlaşdırma ilə hazırlanmış avtomobil qeydiyyatı, icarə müddəti və hesablaşma modulu.',
+          year: '2026',
+          link: '#'
+        },
+        {
+          tag: 'HTML · CSS · JS',
+          title: 'Şəxsi Portfolio Saytı',
+          desc: 'Təmiz ağ-mavi dizaynlı, profil şəkli yükləmə və canlı redaktə imkanı verən tək fayllı proqramçı portfoliosu.',
+          year: '2026',
+          link: '#'
+        }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        return { ...structuredClone(DEFAULT_DATA), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        showToast('Yaddaş doludur (şəkli kiçildin)');
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function getInitials(name) {
+      return name.trim().split(/\s+/).slice(0, 2).map(p => p[0] || '').join('').toUpperCase() || 'EŞ';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderPortfolio() {
+      document.title = state.name + ' — Proqramçı Portfoliosu';
+      document.getElementById('navBrandName').textContent = state.name;
+      document.getElementById('heroName').textContent = state.name;
+      document.getElementById('footerName').textContent = state.name;
+      document.getElementById('heroRole').textContent = state.role;
+      document.getElementById('heroBio').textContent = state.bio;
+      document.getElementById('heroLocation').textContent = state.location;
+      document.getElementById('heroContact').textContent = state.contact;
+
+      const img = document.getElementById('avatarImg');
+      const ph = document.getElementById('avatarPlaceholder');
+      const remBtn = document.getElementById('removePhotoBtn');
+      if (state.photo) {
+        img.src = state.photo;
+        img.style.display = 'block';
+        ph.style.display = 'none';
+        remBtn.style.display = 'inline-block';
+      } else {
+        img.style.display = 'none';
+        ph.style.display = 'block';
+        ph.querySelector('strong').textContent = getInitials(state.name);
+        remBtn.style.display = 'none';
+      }
+
+      const skillsEl = document.getElementById('skillsContainer');
+      skillsEl.innerHTML = '';
+      state.skills.split(',').map(s => s.trim()).filter(Boolean).forEach(skill => {
+        const chip = document.createElement('span');
+        chip.className = 'skill-chip';
+        chip.textContent = skill;
+        skillsEl.appendChild(chip);
+      });
+
+      const projEl = document.getElementById('projectsContainer');
+      projEl.innerHTML = '';
+      document.getElementById('projectCount').textContent = state.projects.length + ' layihə';
+      state.projects.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'project-card';
+        card.innerHTML = `
+          <div>
+            <div class="project-tag">${escapeHtml(p.tag)}</div>
+            <h3>${escapeHtml(p.title)}</h3>
+            <p>${escapeHtml(p.desc)}</p>
+          </div>
+          <div class="project-footer">
+            <span>${escapeHtml(p.year)}</span>
+            ${p.link && p.link !== '#' ? `<a href="${escapeHtml(p.link)}" target="_blank" rel="noopener">Layihəyə bax ↗</a>` : '<span>Şəxsi layihə</span>'}
+          </div>
+        `;
+        projEl.appendChild(card);
+      });
+
+      renderPrompt();
+    }
+
+    function renderPrompt() {
+      const projLines = state.projects.map((p, i) =>
+        `${i + 1}. ${p.title} (${p.tag}, ${p.year}) — ${p.desc}`
+      ).join('\n');
+      document.getElementById('dynamicPrompt').textContent =
+`Mənə tək fayllı (index.html), ağ fonlu və mavi toxunuşlu (#2563eb), süni intellekt şablonlarından uzaq, real bir proqramçının özü yaratmış kimi görünən portfolio saytı hazırla.
+
+Ad və Soyad: ${state.name}
+İstiqamət: ${state.role}
+Şəhər: ${state.location}
+Əlaqə: ${state.contact}
+Haqqımda: ${state.bio}
+Texnologiyalar: ${state.skills}
+
+Layihələrim:
+${projLines}`;
+    }
+
+    function renderEditor() {
+      document.getElementById('inName').value = state.name;
+      document.getElementById('inRole').value = state.role;
+      document.getElementById('inBio').value = state.bio;
+      document.getElementById('inLocation').value = state.location;
+      document.getElementById('inContact').value = state.contact;
+      document.getElementById('inSkills').value = state.skills;
+
+      const wrap = document.getElementById('projectsEditor');
+      wrap.innerHTML = '';
+      state.projects.forEach((p, idx) => {
+        const div = document.createElement('div');
+        div.className = 'proj-item';
+        div.innerHTML = `
+          <div class="proj-item-head">
+            <span>Layihə #${idx + 1}</span>
+            <button type="button" class="btn btn-danger" data-del="${idx}">Sil</button>
+          </div>
+          <div class="field">
+            <input type="text" data-idx="${idx}" data-key="title" placeholder="Layihənin adı" value="${escapeHtml(p.title)}" />
+          </div>
+          <div class="field">
+            <input type="text" data-idx="${idx}" data-key="tag" placeholder="Texnologiya (məs: Unity · C#)" value="${escapeHtml(p.tag)}" />
+          </div>
+          <div class="field">
+            <textarea data-idx="${idx}" data-key="desc" placeholder="Qısa təsvir">${escapeHtml(p.desc)}</textarea>
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 2fr; gap:8px;">
+            <input type="text" data-idx="${idx}" data-key="year" placeholder="İl" value="${escapeHtml(p.year)}" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:7px;" />
+            <input type="text" data-idx="${idx}" data-key="link" placeholder="Link (GitHub / sayt)" value="${escapeHtml(p.link)}" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:7px;" />
+          </div>
+        `;
+        wrap.appendChild(div);
+      });
+
+      wrap.querySelectorAll('input, textarea').forEach(el => {
+        el.addEventListener('input', e => {
+          state.projects[Number(e.target.dataset.idx)][e.target.dataset.key] = e.target.value;
+          saveState();
+          renderPortfolio();
+        });
+      });
+
+      wrap.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          state.projects.splice(Number(e.target.dataset.del), 1);
+          saveState();
+          renderEditor();
+          renderPortfolio();
+        });
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('view-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    [['inName','name'], ['inRole','role'], ['inBio','bio'], ['inLocation','location'], ['inContact','contact'], ['inSkills','skills']].forEach(([id, key]) => {
+      document.getElementById(id).addEventListener('input', e => {
+        state[key] = e.target.value;
+        saveState();
+        renderPortfolio();
+      });
+    });
+
+    document.getElementById('addProjectBtn').addEventListener('click', () => {
+      state.projects.push({ tag: 'Yeni · Texnologiya', title: 'Yeni Layihə', desc: 'Bu layihənin qısa izahını bura yaz.', year: '2026', link: '#' });
+      saveState();
+      renderEditor();
+      renderPortfolio();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      state = structuredClone(DEFAULT_DATA);
+      saveState();
+      renderEditor();
+      renderPortfolio();
+      showToast('İlkin vəziyyətə qaytarıldı');
+    });
+
+    document.getElementById('photoInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.photo = reader.result;
+        saveState();
+        renderPortfolio();
+        showToast('Şəkil yadda saxlanıldı');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('removePhotoBtn').addEventListener('click', () => {
+      state.photo = '';
+      saveState();
+      renderPortfolio();
+      showToast('Şəkil silindi');
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = document.getElementById(btn.dataset.target).textContent;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Prompt kopyalandı!');
+        } catch {
+          showToast('Kopyalamaq mümkün olmadı');
+        }
+        document.body.removeChild(ta);
+      });
+    });
+
+    renderPortfolio();
+    renderEditor();
+  </script>
+</body>
+</html>
